@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Edu AI Chat</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Edu AI Mate</h1>
+    </header>
+    <main class="chat" id="chat">
+      <div class="messages" id="messages"></div>
+    </main>
+
+    <form id="composer" class="composer">
+      <textarea id="input" placeholder="Type your question..." rows="1"></textarea>
+      <button type="submit" id="send">Send</button>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@2.3.10/dist/purify.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

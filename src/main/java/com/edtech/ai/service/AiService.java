@@ -50,10 +50,20 @@ public class AiService {
             body.put("model", "openai/gpt-oss-20b");
 
             List<Map<String, String>> messages = new ArrayList<>();
+            // messages.add(Map.of(
+            //     "role", "system",
+            //     "content", "You are a helpful tutor. Explain concepts simply."
+            // ));
             messages.add(Map.of(
-                "role", "system",
-                "content", "You are a helpful tutor. Explain concepts simply."
-            ));
+    "role", "system",
+    "content",
+        "You are an exam-focused tutor.\n" +
+        "Explain concepts step-by-step in simple language.\n" +
+        "Use clear headings, numbered steps, and short paragraphs.\n" +
+        "Include examples when helpful.\n" +
+        "Avoid unnecessary theory."
+));
+
             messages.add(Map.of(
                 "role", "user",
                 "content", question
