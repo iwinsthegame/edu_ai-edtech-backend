@@ -25,8 +25,8 @@ public class AiService {
     private static final String GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 
 
-    public String ask(String question) {
-        logger.info("AiService.ask called");
+    public String ask(String question, String examType) {
+        logger.info("AiService.ask called with examType: {}", examType);
 
         if (question == null || question.isBlank()) {
             logger.warn("Empty question received");
@@ -46,33 +46,25 @@ public class AiService {
 
         headers.setBearerAuth(apiKey);
 
-            Map<String, Object> body = new HashMap<>();
-            body.put("model", "openai/gpt-oss-20b");
+        Map<String, Object> body = new HashMap<>();
+        body.put("model", "openai/gpt-oss-20b");
 
-            List<Map<String, String>> messages = new ArrayList<>();
-            // messages.add(Map.of(
-            //     "role", "system",
-            //     "content", "You are a helpful tutor. Explain concepts simply."
-            // ));
-            messages.add(Map.of(
-    "role", "system",
-    "content",
-        "You are an exam-focused tutor.\n" +
-        "Explain concepts step-by-step in simple language.\n" +
-        "Use clear headings, numbered steps, and short paragraphs.\n" +
-        "Include examples when helpful.\n" +
-        "Avoid unnecessary theory."
-));
+        List<Map<String, String>> messages = new ArrayList<>();
+        String systemPrompt = buildSystemPrompt(examType);
 
-            messages.add(Map.of(
-                "role", "user",
-                "content", question
-            ));
+        messages.add(Map.of(
+            "role", "system",
+            "content", systemPrompt
+        ));
+        messages.add(Map.of(
+            "role", "user",
+            "content", question
+        ));
 
-            body.put("messages", messages);
+        body.put("messages", messages);
 
-            HttpEntity<Map<String, Object>> entity =
-                new HttpEntity<>(body, headers);
+        HttpEntity<Map<String, Object>> entity =
+            new HttpEntity<>(body, headers);
 
         ResponseEntity<Map> response;
         try {
@@ -110,5 +102,40 @@ public class AiService {
         String result = content != null ? content.toString() : "";
         logger.debug("Groq response content: {}", result);
         return result;
+    }
+
+    private String buildSystemPrompt(String examType) {
+
+        String basePrompt =
+            "You are an exam-focused tutor.\n" +
+            "Explain concepts step-by-step in simple language.\n" +
+            "Use clear headings, numbered steps, and short paragraphs.\n" +
+            "Include examples when helpful.\n" +
+            "Avoid unnecessary theory.\n";
+
+        if (examType == null || examType.isBlank()) {
+            return basePrompt;
+        }
+
+        switch (examType.toLowerCase()) {
+
+            case "ssc":
+                return basePrompt +
+                    "Focus on speed tricks and practical understanding.\n" +
+                    "Keep explanations short and exam-oriented.";
+
+            case "dsa":
+                return basePrompt +
+                    "Explain using algorithms and examples.\n" +
+                    "Mention time and space complexity.";
+
+            case "interview":
+                return basePrompt +
+                    "Explain clearly as in a technical interview.\n" +
+                    "Highlight key points and common pitfalls.";
+
+            default:
+                return basePrompt;
+        }
     }
 }

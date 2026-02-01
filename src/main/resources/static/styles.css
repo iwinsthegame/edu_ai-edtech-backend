@@ -17,7 +17,8 @@ body{margin:0;background:linear-gradient(180deg,var(--bg),#f7fbfd);font-family:I
 .msg.user{align-self:flex-end;background:var(--bubble-user);border-bottom-right-radius:6px}
 .msg.ai{align-self:flex-start;background:var(--bubble-ai);border-bottom-left-radius:6px;border:1px solid rgba(0,0,0,.04)}
 .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
-.composer{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid rgba(0,0,0,.04)}
+.composer{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid rgba(0,0,0,.04);align-items:flex-end}
+.exam-select{padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,.08);font-size:14px;background:#fff;cursor:pointer}
 textarea#input{flex:1;resize:none;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,.08);font-size:15px}
 button#send{background:var(--teal);color:#fff;border:0;padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer}
 button#send:active{transform:translateY(1px)}

@@ -1,6 +1,7 @@
 const messagesEl = document.getElementById('messages');
 const form = document.getElementById('composer');
 const input = document.getElementById('input');
+const examTypeSelect = document.getElementById('examType');
 
 function appendMessage(text, who, renderMarkdown = false){
   const el = document.createElement('div');
@@ -28,16 +29,23 @@ function setLoading(loading){
 form.addEventListener('submit', async (e)=>{
   e.preventDefault();
   const q = input.value.trim();
-    if(!q) return;
+  if(!q) return;
+  
+  const examType = examTypeSelect.value;
   appendMessage(q, 'user');
   input.value = '';
   setLoading(true);
 
   try{
+    const payload = {question: q};
+    if(examType) {
+      payload.examType = examType;
+    }
+    
     const res = await fetch('/api/ask', {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({question: q})
+      body: JSON.stringify(payload)
     });
 
     if(!res.ok){

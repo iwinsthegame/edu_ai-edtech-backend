@@ -26,9 +26,10 @@ public class AiController {
 
     @PostMapping("/ask")
     public ResponseEntity<String> ask(@Validated @RequestBody AskRequest request) {
-        logger.info("Received /api/ask request");
+        logger.info("Received /api/ask request with question: {} and examType: {}", 
+            request.getQuestion(), request.getExamType());
         try {
-            String answer = aiService.ask(request.getQuestion());
+            String answer = aiService.ask(request.getQuestion(), request.getExamType());
             logger.info("Returning successful response");
             return ResponseEntity.ok(answer);
         } catch (ResponseStatusException ex) {
